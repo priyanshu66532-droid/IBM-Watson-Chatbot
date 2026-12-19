@@ -1,1 +1,73 @@
-index.html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cloud Computing Help Desk</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600&display=swap">
+<style>
+:root{--bg:#fff;--ink:#161616;--soft:#f4f4f4;--line:#e0e0e0;--blue:#0f62fe;--onblue:#fff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#161616;--ink:#f4f4f4;--soft:#262626;--line:#393939;--blue:#4589ff}}
+:root[data-theme="dark"]{--bg:#161616;--ink:#f4f4f4;--soft:#262626;--line:#393939;--blue:#4589ff}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.5 "IBM Plex Sans",system-ui,sans-serif}
+.app{max-width:680px;height:100%;margin:0 auto;display:flex;flex-direction:column;border-inline:1px solid var(--line)}
+header{padding:16px 20px;border-bottom:6px solid var(--blue)}
+h1{font-size:1.25rem;margin:0;font-weight:600}
+header p{margin:2px 0 0;font-size:.9rem;opacity:.75}
+#log{flex:1;overflow-y:auto;padding:20px;display:flex;flex-direction:column;gap:12px}
+.m{max-width:85%;padding:10px 14px;border-radius:12px;white-space:pre-wrap}
+.bot{background:var(--soft);align-self:flex-start;border-bottom-left-radius:2px}
+.me{background:var(--blue);color:var(--onblue);align-self:flex-end;border-bottom-right-radius:2px}
+#chips{display:flex;flex-wrap:wrap;gap:8px;padding:0 20px 12px}
+#chips button{font:inherit;font-size:.9rem;background:none;color:var(--blue);border:1px solid var(--blue);border-radius:999px;padding:6px 12px;cursor:pointer}
+.row{display:flex;gap:8px;padding:12px 20px;border-top:1px solid var(--line)}
+input{flex:1;font:inherit;font-size:16px;padding:10px 12px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink)}
+.send{font:inherit;background:var(--blue);color:var(--onblue);border:0;border-radius:6px;padding:0 18px;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+footer{padding:0 20px 12px;font-size:.8rem;opacity:.65}
+</style>
+</head>
+<body>
+<div class="app">
+<header><h1>Cloud Computing Help Desk</h1><p>Prototype assistant for cloud computing and IBM Cloud</p></header>
+<div id="log" role="log" aria-live="polite"></div>
+<div id="chips"></div>
+<div class="row"><input id="q" type="text" placeholder="Ask about cloud computing" aria-label="Your question" autocomplete="off"><button class="send" id="go">Send</button></div>
+<footer>This prototype answers only the topics it was designed for. It runs on its own rules.</footer>
+</div>
+<script>
+const FALLBACK="Sorry, I did not understand that. I can help with cloud computing and IBM Cloud basics. Try asking what cloud computing is, or type help.";
+const KB=[
+{k:["hello","hi","hey","good morning","good afternoon","namaste"],a:"Hello! I am the Cloud Computing Help Desk assistant. Ask me about cloud computing and IBM Cloud, or type help to see what I can answer."},
+{k:["bye","goodbye","thanks","thank you","see you"],a:"Thank you for visiting. Come back any time."},
+{k:["help","what can you do","what can i ask","topics","menu","show topics"],a:"I can answer questions about what cloud computing is, service models, deployment models, IBM Cloud, benefits for operations, hybrid cloud, pricing, and regions."},
+{k:["what is cloud computing","what is cloud","explain cloud","define cloud","cloud mean","meaning of cloud","tell me about the cloud","cloud computing"],a:"Cloud computing means renting computing resources such as servers, storage and software over the internet and paying only for what you use, instead of buying and maintaining your own hardware."},
+{k:["iaas","paas","saas","service model","infrastructure as a service","platform as a service","software as a service"],a:"There are three service models. IaaS gives basic infrastructure such as servers and storage. PaaS gives a platform to build and run applications. SaaS gives ready-made software, such as email, through a browser."},
+{k:["public cloud","private cloud","deployment model","types of cloud","public vs private","public and private"],a:"Public cloud is shared infrastructure run by a provider. Private cloud is used by a single organisation. Hybrid cloud combines both, so sensitive data can stay private while flexible work runs in the public cloud."},
+{k:["ibm cloud","ibm","watson","red hat"],a:"IBM Cloud is IBM’s public cloud platform. It offers servers, storage, databases, AI services and developer tools, and it is designed for hybrid cloud and regulated industries such as banking."},
+{k:["operations","operational","benefit of cloud","benefits of cloud","advantages of cloud","why do companies use cloud","why do businesses use cloud","businesses use cloud","companies use cloud","why use cloud"],a:"For operations, the cloud turns fixed costs into variable costs, lets capacity follow demand, keeps services available at any hour, and speeds up the launch of new services."},
+{k:["hybrid"],a:"Hybrid cloud connects a company’s own systems with one or more public clouds, so it can move at its own pace and keep control of sensitive data."},
+{k:["price","pricing","cost","free","pay as you go","how much"],a:"Most cloud services use pay-as-you-go pricing. Many providers also offer free plans for learning, but usage limits apply, so unused services should be switched off."},
+{k:["region","zone","data centre","data center","location","chennai","mumbai"],a:"A region is a geographic area with cloud data centres. Choosing a region close to users improves speed and helps meet data protection rules. IBM Cloud has locations in India, including Chennai and Mumbai."}
+];
+const norm=t=>" "+t.toLowerCase().replace(/[^a-z0-9 ]/g," ").replace(/\s+/g," ").trim()+" ";
+function reply(t){
+  const n=norm(t),tok=n.trim().split(" ");let best=null,top=0;
+  for(const e of KB)for(const p of e.k){
+    const hit=p.length<=3?tok.includes(p):n.includes(" "+p);
+    const s=p.split(" ").length;
+    if(hit&&s>top){top=s;best=e}
+  }
+  return best?best.a:FALLBACK;
+}
+const log=document.getElementById("log"),q=document.getElementById("q");
+function add(c,t){const d=document.createElement("div");d.className="m "+c;d.textContent=t;log.appendChild(d);log.scrollTop=log.scrollHeight}
+function ask(t){t=t.trim();if(!t)return;add("me",t);q.value="";setTimeout(()=>add("bot",reply(t)),350)}
+document.getElementById("go").onclick=()=>ask(q.value);
+q.addEventListener("keydown",e=>{if(e.key==="Enter")ask(q.value)});
+["What is cloud computing?","IaaS, PaaS and SaaS","What is hybrid cloud?","How does the cloud help operations?"].forEach(t=>{const b=document.createElement("button");b.textContent=t;b.onclick=()=>ask(t);document.getElementById("chips").appendChild(b)});
+add("bot","Hello! I am the Cloud Computing Help Desk assistant. Ask me about cloud computing and IBM Cloud, or tap a suggestion below.");
+</script>
+</body>
+</html>
