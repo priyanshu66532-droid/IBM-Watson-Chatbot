@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chatbot Data Interpretation</title>
+<style>
+  :root { --ink:#182230; --muted:#667085; --line:#e5e7eb; --panel:#f8fafc; --accent:#3157a4; }
+  * { box-sizing:border-box; }
+  body { margin:0; padding:22px; font-family:Arial,sans-serif; color:var(--ink); background:#fff; }
+  .wrap { max-width:900px; margin:auto; }
+  h2 { margin:0 0 7px; font-size:24px; }
+  .intro { color:var(--muted); line-height:1.5; margin:0 0 18px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:12px; margin:16px 0; }
+  .card { border:1px solid var(--line); border-radius:12px; padding:14px; background:#fff; }
+  .metric { font-size:25px; font-weight:700; margin:5px 0; }
+  .small { color:var(--muted); font-size:13px; line-height:1.4; }
+  .section { margin-top:22px; }
+  h3 { font-size:18px; margin:0 0 10px; }
+  .bars { display:grid; gap:11px; }
+  .barrow { display:grid; grid-template-columns:52px 1fr 88px; align-items:center; gap:10px; font-size:14px; }
+  .track { height:13px; background:#edf0f5; border-radius:20px; overflow:hidden; }
+  .fill { height:100%; background:var(--accent); border-radius:20px; }
+  .value { text-align:right; font-weight:600; }
+  .note { background:var(--panel); border:1px solid var(--line); padding:12px 14px; border-radius:10px; color:#475467; font-size:13px; line-height:1.5; margin-top:14px; }
+  .qa { border:1px solid var(--line); border-radius:12px; padding:15px; }
+  .suggestions { display:flex; flex-wrap:wrap; gap:7px; margin:10px 0 12px; }
+  .suggestions button { border:1px solid #cfd6e2; background:#fff; border-radius:20px; padding:7px 10px; cursor:pointer; color:#344054; font-size:12px; }
+  .ask { display:flex; gap:8px; }
+  input { min-width:0; flex:1; border:1px solid #cfd6e2; border-radius:8px; padding:11px; font-size:14px; }
+  .ask button { border:0; background:var(--accent); color:white; border-radius:8px; padding:0 16px; cursor:pointer; }
+  #answer { margin-top:12px; padding:12px; border-radius:8px; background:var(--panel); line-height:1.5; min-height:48px; font-size:14px; }
+  @media(max-width:520px) { body{padding:14px}.barrow{grid-template-columns:42px 1fr 75px;gap:7px}.ask{flex-direction:column}.ask button{padding:10px} }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h2>Data Interpretation</h2>
+  <p class="intro">Explore the evaluation plan and illustrative workload-and-cost scenario described in the chatbot project report.</p>
+
+  <div class="grid">
+    <div class="card"><div class="small">Test questions planned</div><div class="metric">12</div><div class="small">A proposed test set, not user-study results</div></div>
+    <div class="card"><div class="small">Target accuracy</div><div class="metric">80%</div><div class="small">Benchmark for correct replies</div></div>
+    <div class="card"><div class="small">Target response time</div><div class="metric">≤ 3 sec</div><div class="small">Proposed benchmark</div></div>
+    <div class="card"><div class="small">Fallback target</div><div class="metric">100%</div><div class="small">Out-of-scope questions get a clear fallback</div></div>
+  </div>
+
+  <div class="section">
+    <h3>Illustrative monthly net savings</h3>
+    <p class="small">Based on 100 routine questions/day, 3 minutes per question, 25 working days/month, staff time at ₹300/hour and chatbot running cost of ₹10,000/month.</p>
+    <div class="card bars">
+      <div class="barrow"><strong>60%</strong><div class="track"><div class="fill" style="width:52.6%"></div></div><span class="value">₹12,500</span></div>
+      <div class="barrow"><strong>70%</strong><div class="track"><div class="fill" style="width:68.4%"></div></div><span class="value">₹16,250</span></div>
+      <div class="barrow"><strong>80%</strong><div class="track"><div class="fill" style="width:84.2%"></div></div><span class="value">₹20,000</span></div>
+      <div class="barrow"><strong>90%</strong><div class="track"><div class="fill" style="width:100%"></div></div><span class="value">₹23,750</span></div>
+    </div>
+    <div class="note"><strong>Interpretation:</strong> Under these assumptions, higher chatbot accuracy means more routine questions are handled automatically and more staff time is saved. At 80% accuracy, the scenario estimates ₹20,000 net monthly savings. These are hypothetical calculations, not savings measured in the project or a real business.</div>
+  </div>
+
+  <div class="section">
+    <h3>Availability comparison</h3>
+    <div class="card">
+      <div class="barrow"><strong>24%</strong><div class="track"><div class="fill" style="width:24%"></div></div><span class="value">Staffed desk</span></div>
+      <div class="barrow" style="margin-top:12px"><strong>76%</strong><div class="track"><div class="fill" style="width:76%;background:#8996ad"></div></div><span class="value">Unstaffed</span></div>
+      <p class="small" style="margin:12px 0 0">The report's example assumes a desk is open 40 hours out of 168 hours per week. A cloud chatbot may respond outside staffed hours, subject to service and internet availability.</p>
+    </div>
+  </div>
+
+  <div class="section qa">
+    <h3>Ask about the report data</h3>
+    <p class="small">Ask a question or choose one below.</p>
+    <div class="suggestions">
+      <button type="button" data-q="What does 80% accuracy mean?">What does 80% accuracy mean?</button>
+      <button type="button" data-q="How much is the net saving at 90% accuracy?">Savings at 90%</button>
+      <button type="button" data-q="How many questions are in the test set?">Test set size</button>
+      <button type="button" data-q="What are the assumptions?">Scenario assumptions</button>
+      <button type="button" data-q="What is the availability comparison?">Availability</button>
+    </div>
+    <div class="ask">
+      <input id="question" type="text" placeholder="Type a question about the data..." aria-label="Question about report data">
+      <button id="send" type="button">Ask</button>
+    </div>
+    <div id="answer" aria-live="polite">Your answer will appear here.</div>
+  </div>
+  <div class="note">Important: The report describes a design-based evaluation. It does not provide measured chatbot accuracy from real users. The percentages and savings shown here are targets or illustrative scenario figures, not actual project results.</div>
+</div>
+<script>
+const answers = [
+  {keys:["80%","accuracy","accurate"], text:"80% is the proposed overall accuracy benchmark. It means the chatbot should give a correct reply to at least 8 out of every 10 test questions. This is a target, not a measured result."},
+  {keys:["90%","saving","savings","net"], text:"At 90% routine-question accuracy, the illustrative table estimates ₹23,750 net savings per month after the assumed ₹10,000 chatbot operating cost."},
+  {keys:["70%"], text:"At 70% routine-question accuracy, the illustrative table estimates ₹16,250 net savings per month after the assumed chatbot cost."},
+  {keys:["60%"], text:"At 60% routine-question accuracy, the illustrative table estimates ₹12,500 net savings per month after the assumed chatbot cost."},
+  {keys:["test","12 questions","questions in"], text:"The proposed test set contains 12 questions: 2 greetings, 4 main-topic questions, 2 reworded questions, 1 help request, 1 closing and 2 out-of-scope questions."},
+  {keys:["assumption","100 questions","3 minutes","300 rupees","₹300","100 routine"], text:"The scenario assumes 100 routine questions per day, 3 minutes per question, 25 working days per month, staff time costing ₹300 per hour and chatbot running/maintenance costing ₹10,000 per month."},
+  {keys:["availability","24%","76%","hours"], text:"The report's example uses 40 staffed hours out of 168 hours in a week: about 24% staffed time and 76% unstaffed time. A cloud chatbot may respond outside staffed hours, subject to availability and internet access."},
+  {keys:["response time","three seconds","3 seconds"], text:"The proposed response-time benchmark is no more than 3 seconds. Actual response time was not measured in the report."},
+  {keys:["coverage","topics"], text:"The proposed coverage benchmark is 100% of the topics included in the chatbot design."},
+  {keys:["fallback","outside","out of scope"], text:"The fallback target is 100%: when a question is outside the chatbot's scope, it should clearly say it did not understand and guide the user, rather than give an unrelated answer."},
+  {keys:["actual","measured","real result","real user"], text:"The report does not claim measured accuracy or real-world savings. It presents an evaluation plan and an illustrative scenario based on stated assumptions."}
+];
+function ask(q) {
+  const text = q.toLowerCase().trim();
+  const hit = answers.find(item => item.keys.some(k => text.includes(k)));
+  document.getElementById("answer").textContent = hit ? hit.text : "I can answer questions about the test plan, accuracy, coverage, response time, fallback handling, availability and the illustrative cost-saving scenario. Try asking about one of those topics.";
+}
+document.getElementById("send").addEventListener("click", () => ask(document.getElementById("question").value));
+document.getElementById("question").addEventListener("keydown", e => { if(e.key === "Enter") ask(e.target.value); });
+document.querySelectorAll("[data-q]").forEach(b => b.addEventListener("click", () => { document.getElementById("question").value=b.dataset.q; ask(b.dataset.q); }));
+</script>
+</body>
+</html>
